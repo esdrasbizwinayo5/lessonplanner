@@ -1,0 +1,140 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Header Settings{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background-color: #f8f9fa;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* Top Navigation & Breadcrumb */
+#topnav {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#topnav .breadcrumb {
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Secondary Navigation */
+#secondary-nav {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#secondary-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    background-color: #0d6efd;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+#secondary-nav a:hover {
+    background-color: #0b5ed7;
+}
+
+/* Card Form */
+#formContent {
+    max-width: 700px;
+    margin: auto;
+    margin-bottom: 50px;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0;
+}
+
+.card-body .form-control, .card-body .form-select {
+    border-radius: 0.5rem;
+    padding: 0.7rem;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+.btn {
+    border-radius: 0.5rem;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .card-body { padding: 1rem !important; }
+    h4 { font-size: 1.05rem; }
+}
+</style>
+
+<!-- Top Navigation & Breadcrumb -->
+<div id="topnav">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-primary">Home</a></li>
+            <li class="breadcrumb-item active text-secondary" aria-current="page">Header Settings</li>
+        </ol>
+    </nav>
+</div>
+
+<!-- Secondary Navigation -->
+<div id="secondary-nav">
+    <a href="{% url 'lessonplanner:dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'lessonplanner:create_lesson_plan' %}">📝 Create Lesson</a>
+</div>
+
+<!-- Form Content -->
+<div id="formContent">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center py-3">
+            <h4 class="mb-0 fw-bold">📘 Header Settings</h4>
+        </div>
+
+        <div class="card-body p-4">
+            <p class="text-muted mb-4">
+                Save your common lesson plan details to avoid repeating them every time you create a new lesson plan.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form|crispy }}
+
+                <div class="d-flex gap-3 mt-3 flex-wrap">
+                    <button type="submit" class="btn btn-primary px-4 d-flex align-items-center">
+                        <i class="bi bi-save me-1"></i> Save Settings
+                    </button>
+                    <a href="{% url 'lessonplanner:create_lesson_plan' %}" class="btn btn-secondary px-4 d-flex align-items-center">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Lesson Plans
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-footer text-center bg-light border-0 py-3">
+            <small class="text-muted">Update your default lesson plan details here.</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

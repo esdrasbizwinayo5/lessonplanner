@@ -1,0 +1,136 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}Terms of Use – Lesson Planner{% endblock %}
+
+{% block description %}
+<meta name="description" content="Read the terms and conditions for using Lesson Planner. Understand your rights and responsibilities when using the dashboard, creating lessons, and managing lesson plans.">
+{% endblock %}
+
+{% block keywords %}
+<meta name="keywords" content="Terms of Use, Lesson Planner, Teaching App, Lesson Plans, Teachers, Education, Lesson Management, Dashboard">
+{% endblock %}
+
+{% block metaindex %}
+<meta name="robots" content="index, follow" />
+{% endblock %}
+
+{% block canonical %}
+<link rel="canonical" href="#" />
+{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'lessonplanner:dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item active">Terms of Use</li>
+      </ol>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <h1 class="fw-bold text-primary mb-4">📜 Terms of Use</h1>
+
+        <p>
+          Welcome to <strong>Lesson Planner</strong> — a digital platform designed to help educators create, organize, and manage lesson plans efficiently.
+          By accessing or using Lesson Planner, you agree to the following Terms of Use. Please review them carefully before using our platform.
+        </p>
+
+        <h4 class="mt-4 text-success">✅ Acceptance of Terms</h4>
+        <hr>
+        <p>
+          By using Lesson Planner, you confirm that you have read and accepted these terms.
+          If you disagree with any part, you should discontinue using the application.
+        </p>
+
+        <h4 class="mt-4 text-success">🛠️ Changes to These Terms</h4>
+        <hr>
+        <p>
+          We may update these Terms of Use periodically to reflect improvements, legal updates, or new features.
+          Continued use after any changes constitutes acceptance of the new terms.
+        </p>
+
+       <h4 class="mt-4 text-success">🧑‍🏫 User Responsibilities</h4>
+<hr>
+<p>
+  As a valued user of <strong>Lesson Planner</strong>, you play an important role in maintaining a safe and productive environment for all educators. 
+  To ensure responsible and effective use of our platform, please adhere to the following guidelines:
+</p>
+
+<ul>
+  <li>✅ <strong>Keep your account secure</strong> — Protect your login credentials and do not share your password with anyone.</li>
+  <li>📘 <strong>Use Lesson Planner for educational purposes only</strong> — The platform is designed to support lesson planning, teaching, and professional collaboration.</li>
+  <li>🧹 <strong>Maintain accuracy</strong> — Ensure that the information and lesson materials you create or upload are correct, respectful, and aligned with educational goals.</li>
+  <li>🤝 <strong>Respect others’ privacy</strong> — Do not misuse or share other users’ data or content without consent.</li>
+  <li>🚫 <strong>Avoid prohibited activities</strong> — Refrain from uploading harmful, illegal, or inappropriate content, or attempting to disrupt the platform’s functionality.</li>
+  <li>💬 <strong>Provide feedback responsibly</strong> — Help us improve Lesson Planner by reporting issues and suggesting enhancements through the proper channels.</li>
+</ul>
+
+<p>
+  By using Lesson Planner, you agree to uphold these responsibilities. Your cooperation helps us maintain a secure, professional, and inspiring platform 
+  for teachers and education professionals worldwide.
+</p>
+
+
+        <h4 class="mt-4 text-success">🔐 Privacy and Data</h4>
+        <hr>
+        <p>
+          Your use of Lesson Planner is governed by our <a href="{% url 'lessonplanner:privacypolicy' %}">Privacy Policy</a>.
+          Please review it to understand how we collect, use, and safeguard your information.
+        </p>
+
+        <h4 class="mt-4 text-success">📄 Content Accuracy and Availability</h4>
+        <hr>
+        <p>
+          While we strive to maintain an accurate and reliable service, Lesson Planner does not guarantee that all content will always be error-free or available without interruption.
+        </p>
+
+        <h4 class="mt-4 text-success">⚠️ Limitation of Liability</h4>
+        <hr>
+        <p>
+          Lesson Planner and its developers shall not be held responsible for any data loss, system errors, or damages resulting from the use or inability to use the platform.
+        </p>
+
+        <h4 class="mt-4 text-success">❗ Disclaimer of Warranties</h4>
+        <hr>
+        <p>
+          Lesson Planner is provided “as is” without warranties of any kind. 
+          We do not guarantee that the system will always be secure, uninterrupted, or free from defects.
+        </p>
+
+        <h4 class="mt-4 text-success">📌 General Conditions</h4>
+        <hr>
+        <p>
+          These Terms of Use represent the full agreement between you and Lesson Planner, superseding any prior agreements.
+          Any disputes shall be governed by the laws of Rwanda.
+        </p>
+
+        <h4 class="mt-4 text-success">📞 Contact Information</h4>
+        <hr>
+        <ul class="list-unstyled">
+          <li><strong>Address:</strong> Kigali, Rwanda</li>
+          <li><strong>Email:</strong> lessonplannerinfo@gmail.com</li>
+        </ul>
+
+        <div class="mt-5 text-center">
+          <a href="{% url 'lessonplanner:dashboard' %}" class="btn btn-lg btn-outline-primary me-2">
+            <i class="bi bi-house-door me-1"></i> Dashboard
+          </a>
+          <a href="{% url 'lessonplanner:create_lesson_plan' %}" class="btn btn-lg btn-outline-success me-2">
+            <i class="bi bi-journal-plus me-1"></i> Create Lesson
+          </a>
+          <a href="{% url 'lessonplanner:lesson_list' %}" class="btn btn-lg btn-outline-secondary">
+            <i class="bi bi-collection me-1"></i> View Lesson Plans
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

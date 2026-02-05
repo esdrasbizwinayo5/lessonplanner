@@ -1,0 +1,96 @@
+<!-- New Sign in -->
+
+{% extends 'pages/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %} Lesson Planner: Sign In {% endblock %}
+
+{% block canonical %}
+<link rel="canonical" href="#" />
+{% endblock canonical %}
+
+{% block content %}
+
+<section class="d-flex align-items-center justify-content-center" style="min-height: 30vh; padding-top: 1rem;">
+    <div class="card shadow-lg p-4 rounded" style="width: 400px;">
+        <h3 class="text-center mb-4">Lesson Planner Sign In</h3>
+
+        <!-- 🔴 Global authentication errors -->
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Links -->
+        <p class="text-center mb-1">
+            Forgot Password?
+            <a href="{% url 'lessonplanner:password_reset' %}">Reset Password</a>
+        </p>
+        <p class="text-center">
+            Don't have an account?
+            <a href="{% url 'lessonplanner:signup' %}">Sign Up</a>
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Username Field -->
+            <div class="mb-3">
+                {{ form.username|as_crispy_field }}
+
+                <!-- 🔴 Username errors -->
+                {% if form.username.errors %}
+                    <div class="text-danger small">
+                        {% for error in form.username.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Password Field with Toggle -->
+            <div class="mb-3">
+                <label for="password-input" class="form-label">Password</label>
+                <div class="input-group">
+                    <input type="password"
+                           name="password"
+                           class="form-control {% if form.password.errors %}is-invalid{% endif %}"
+                           id="password-input"
+                           required>
+                    <button type="button" class="btn btn-outline-secondary" id="toggle-password">
+                        Show
+                    </button>
+                </div>
+
+                <!-- 🔴 Password errors -->
+                {% if form.password.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.password.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('toggle-password').addEventListener('click', function () {
+        const input = document.getElementById('password-input');
+        this.textContent = input.type === 'password' ? 'Hide' : 'Show';
+        input.type = input.type === 'password' ? 'text' : 'password';
+    });
+</script>
+{% endblock scripts %}

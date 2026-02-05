@@ -1,0 +1,104 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block title %}About Us – Lesson Planner{% endblock %}
+{% block description %}
+<meta name="description" content="Discover Lesson Planner — your smart tool for teachers to create, manage, and organize lesson plans with ease. Access your dashboard, generate lessons, and view saved plans anytime.">
+{% endblock %}
+{% block keywords %}
+<meta name="keywords" content="Lesson Planner, Teaching Tool, Create Lesson Plans, Dashboard, Teacher Resources, Education, Lesson Plan Templates">
+{% endblock %}
+{% block metaindex %}
+<meta name="robots" content="index, follow" />
+{% endblock %}
+{% block canonical %}
+<link rel="canonical" href="https://yourdomain.com/about/" />
+{% endblock %}
+
+{% block content %}
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <!-- Header Section -->
+        <header class="text-center mb-5">
+          <h1 class="fw-bold text-primary">About <span class="text-dark">Lesson Planner</span></h1>
+          <hr class="mx-auto w-25">
+          <p class="lead text-muted">Lesson Planner helps teachers design, organize, and manage lesson plans effortlessly — saving time and improving classroom delivery.</p>
+        </header>
+
+        <!-- Why Lesson Planner Matters -->
+        <section class="mb-5">
+          <h2 class="h5 text-dark">
+            <i class="bi bi-lightbulb-fill text-warning me-2"></i>Why Lesson Planner Matters
+          </h2>
+          <hr>
+          <p>
+            Many teachers spend hours preparing and rewriting lesson plans manually. <strong>Lesson Planner</strong> simplifies this process by providing ready-to-edit templates and automated organization tools.
+          </p>
+          <p>
+            Whether you’re a new teacher or an experienced educator, Lesson Planner gives you a structured way to prepare lessons aligned with your curriculum.
+          </p>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="mb-5">
+          <h2 class="h5 text-primary">
+            <i class="bi bi-speedometer2 me-2"></i>1. Dashboard
+          </h2>
+          <hr>
+          <p>Get an overview of all your lesson plans at a glance. The dashboard shows the number of lessons you’ve created and recent updates in an elegant visual format.</p>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>View total lessons created</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Quick access to latest lessons</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Beautiful, teacher-friendly layout</li>
+          </ul>
+          <a href="{% url 'lessonplanner:dashboard' %}" class="btn btn-outline-primary btn-sm mt-2">Go to Dashboard</a>
+        </section>
+
+        <!-- Create Lesson -->
+        <section class="mb-5">
+          <h2 class="h5 text-primary">
+            <i class="bi bi-pencil-square me-2"></i>2. Create Lesson
+          </h2>
+          <hr>
+          <p>Easily create lesson plans with a structured format that includes objectives, materials, activities, and assessments. The form is user-friendly and visually appealing.</p>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Auto-generate lesson templates</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Save drafts for future editing</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Customize every section easily</li>
+          </ul>
+          <a href="{% url 'lessonplanner:create_lesson_plan' %}" class="btn btn-outline-primary btn-sm mt-2">Create a Lesson</a>
+        </section>
+
+        <!-- Lesson Plans Created -->
+        <section class="mb-5">
+          <h2 class="h5 text-primary">
+            <i class="bi bi-journal-text me-2"></i>3. Lesson Plans Created
+          </h2>
+          <hr>
+          <p>Access and manage all your previously created lesson plans in one place. Download them as PDFs, edit or delete old ones, and stay organized throughout the term.</p>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>View all lessons in a clean list</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Download lessons in PDF format</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Edit or remove lessons easily</li>
+          </ul>
+          <a href="{% url 'lessonplanner:lesson_list' %}" class="btn btn-outline-primary btn-sm mt-2">View Lesson Plans</a>
+        </section>
+
+        <!-- Footer Buttons -->
+        <hr>
+        <div class="text-center mt-4">
+          <a href="/" class="btn btn-success btn-lg me-2">
+            <i class="bi bi-house-fill me-1"></i> Home
+          </a>
+          <a href="{% url 'lessonplanner:contact' %}" class="btn btn-info btn-lg">
+            <i class="bi bi-chat-left-text-fill me-1"></i> Contact Us
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

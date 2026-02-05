@@ -1,0 +1,184 @@
+{% load static %}
+<!-- Footer Starts Here -->
+<footer class="custom-footer pt-5">
+    <div class="container">
+        <div class="row align-items-start">
+
+            <!-- Logo & Description -->
+            <div class="col-lg-4 col-md-6 mb-5">
+                <h3 class="footer-logo mb-3">
+                    <a href="/" class="text-decoration-none footer-brand">
+                        Lesson<span>Planner</span>
+                    </a>
+                </h3>
+                <p class="footer-desc">
+                    Create, organize, manage, and track your lessons effortlessly with a clean and easy-to-use tool designed for teachers.
+                </p>
+
+                <!-- Social Icons -->
+                <div class="footer-social mt-4">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Main Pages -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="footer-title">Main Pages</h6>
+                <ul class="footer-links list-unstyled">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="{% url 'lessonplanner:about' %}">About Us</a></li>
+                    <li><a href="{% url 'lessonplanner:user_guide' %}">User Guide</a></li>
+                    <li><a href="{% url 'lessonplanner:contact' %}">Contact</a></li>
+                    <li><a href="{% url 'lessonplanner:termsofuse' %}">Terms of Use</a></li>
+                    <li><a href="{% url 'lessonplanner:privacypolicy' %}">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Lesson Planner -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="footer-title">Lesson Planner</h6>
+                <ul class="footer-links list-unstyled">
+                    <li><a href="{% url 'lessonplanner:dashboard' %}">Dashboard</a></li>
+                    <li><a href="{% url 'lessonplanner:analytics_dashboard' %}">Analytics</a></li>
+                    <li><a href="{% url 'lessonplanner:lesson_list' %}">Lessons</a></li>
+                    <li><a href="{% url 'lessonplanner:create_lesson_plan' %}">Create Lesson</a></li>
+                </ul>
+            </div>
+
+            <!-- Account -->
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h6 class="footer-title">Account</h6>
+                <ul class="footer-links list-unstyled">
+                    {% if user.is_authenticated %}
+                        <li class="text-white-50 mb-1">Hi {{ user.username }}!</li>
+                        <li><a href="{% url 'lessonplanner:logout' %}">Logout</a></li>
+                    {% else %}
+                        <li><a href="{% url 'lessonplanner:login' %}">Login</a></li>
+                        <li><a href="{% url 'lessonplanner:signup' %}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom py-3 mt-4">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+            <p class="mb-0">© 2025 - <span id="year"></span> - Lesson Planner. All rights reserved</p>
+
+            <script>
+                  document.getElementById("year").textContent = new Date().getFullYear();
+            </script>
+
+            <a href="#" class="footer-top-btn">
+                Go To Top <i class="bi bi-arrow-up ms-1"></i>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<style>
+/* ---------- MAIN FOOTER ---------- */
+.custom-footer {
+    background: linear-gradient(135deg, #073b74, #0d6efd);
+    color: #eaeaea;
+    position: relative;
+    padding-bottom: 40px;
+}
+
+/* BRAND LOGO */
+.footer-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff !important;
+    letter-spacing: 0.5px;
+}
+.footer-brand span {
+    color: #00af91 !important;
+}
+
+/* DESCRIPTION */
+.footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #d7e3f3;
+}
+
+/* TITLES */
+.footer-title {
+    font-size: 0.95rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+/* LINKS */
+.footer-links li {
+    margin-bottom: 8px;
+}
+.footer-links a {
+    color: #d0d8e2;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.footer-links a:hover {
+    color: #00e0b5;
+    padding-left: 4px;
+}
+
+/* SOCIAL ICONS */
+.footer-social a {
+    color: #fff;
+    margin-right: 12px;
+    font-size: 1.25rem;
+    transition: 0.3s;
+}
+.footer-social a:hover {
+    color: #00e0b5;
+    transform: translateY(-3px);
+}
+
+/* USER LABEL */
+.footer-user {
+    color: #bcd5ff;
+    font-weight: 500;
+}
+
+/* ---------- BOTTOM BAR ---------- */
+.footer-bottom {
+    background: #062d60;
+    color: #cdd9e8;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Go To Top Button */
+.footer-top-btn {
+    color: #cdd9e8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+.footer-top-btn:hover {
+    color: #00e0b5;
+    transform: translateY(-2px);
+}
+
+/* ---------- MOBILE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .custom-footer .row {
+        text-align: center;
+    }
+    .footer-social {
+        justify-content: center;
+    }
+    .footer-top-btn {
+        margin-top: 10px;
+    }
+}
+</style>

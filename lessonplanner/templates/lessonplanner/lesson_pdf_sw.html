@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sw">
+   <head>
+      <meta charset="UTF-8">
+      <title>{{ lesson.lesson_title }}</title>
+      <style>
+         /* Page size and margins for A4 paper */
+         @page {
+            size: A4;
+            margin: 1.5cm;
+         }
+
+         body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            color: #222;
+            line-height: 1.2;
+            margin: 0;
+         }
+
+         h1, h2, h3 {
+            font-family: "Times New Roman", Times, serif;
+            text-transform: uppercase;
+            color: #003366;
+            font-weight: bold;
+         }
+
+         h2 {
+            text-align: center;
+            font-size: 13px;
+            border-bottom: 1px solid #003366;
+            padding-bottom: 2px;
+            margin: 0 0 6px 0;
+         }
+
+         table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;
+            page-break-inside: avoid;
+         }
+
+         th, td {
+            border: 0.6px solid black;
+            padding: 3px 4px;
+            vertical-align: top;
+            word-wrap: break-word;
+            line-height: 1.2;
+         }
+
+         th {
+            background-color: #e6e6e6;
+            color: black;
+            font-size: 10px;
+            text-align: center;
+            text-transform: uppercase;
+         }
+
+         td { font-size: 12px; }
+         tr:nth-child(even) { background-color: #f9f9f9; }
+         .bg-light { background-color: #e9ecef; }
+         .highlight-row { background-color: #d9e1f2; }
+         .info-table td { border: none; padding: 2px 4px; font-size: 12px; }
+         .timing-row td { padding: 1px 2px; font-size: 11px; }
+         .section { margin-top: 10px; margin-bottom: 6px; }
+         footer {
+            text-align: center;
+            font-size: 9px;
+            color: #555;
+            margin-top: 8px;
+            border-top: 0.5px solid #aaa;
+            padding-top: 3px;
+         }
+
+         tr, h2, table {
+            page-break-inside: avoid;
+            page-break-after: auto;
+         }
+      </style>
+   </head>
+
+   <body>
+      <h2>MPANGO WA SOMO</h2>
+
+      <!-- School Info -->
+      <table>
+         <tr>
+            <td><b>Jina la shule:</b></td>
+            <td>{{ lesson.school_name }}</td>
+            <td><b>Jina la mwalimu:</b></td>
+            <td>{{ lesson.teacher_name }}</td>
+         </tr>
+      </table>
+
+      <!-- Lesson Info -->
+      <table class="mt-4">
+         <thead>
+            <tr>
+               <th>Muhula</th>
+               <th>Tarehe</th>
+               <th>Somo</th>
+               <th>Darasa</th>
+               <th>Namba ya mada</th>
+               <th>Namba ya somo</th>
+               <th>Muda</th>
+               <th>Idadi ya wanafunzi</th>
+            </tr>
+         </thead>
+
+         <tbody>
+            <tr class="highlight-row">
+               <td>{{ lesson.term }}</td>
+               <td>{{ lesson.date }}</td>
+               <td>{{ lesson.subject }}</td>
+               <td>{{ lesson.class_level }}</td>
+               <td>{{ lesson.unit_number }}</td>
+               <td>{{ lesson.lesson_number }}</td>
+               <td>{{ lesson.duration }}</td>
+               <td>
+                  {% if lesson.class_size %}
+                     {{ lesson.class_size }}
+                  {% endif %}
+               </td>
+            </tr>
+
+            <tr>
+               <td colspan="4" class="bg-light">
+                  <b>Aina ya mahitaji maalum ya kielimu yatakayozingatiwa na idadi ya wanafunzi kwa kila kundi</b>
+               </td>
+               <td colspan="4">{{ lesson.special_needs }}</td>
+            </tr>
+
+            <tr>
+               <td colspan="2" class="bg-light"><b>Kichwa cha mada</b></td>
+               <td colspan="6">{{ lesson.unit_title }}</td>
+            </tr>
+
+            <tr>
+               <td colspan="2" class="bg-light"><b>Umahiri mkuu wa mada</b></td>
+               <td colspan="6">{{ lesson.key_unit_competence }}</td>
+            </tr>
+
+            <tr>
+               <td colspan="2" class="bg-light"><b>Kichwa cha somo</b></td>
+               <td colspan="6">{{ lesson.lesson_title }}</td>
+            </tr>
+
+            <tr>
+               <td colspan="2" class="bg-light"><b>Malengo ya ufundishaji</b></td>
+               <td colspan="6">{{ lesson.objectives|linebreaksbr }}</td>
+            </tr>
+
+            <tr>
+               <td colspan="2" class="bg-light"><b>Mahali pa kufundishia (Eneo)</b></td>
+               <td colspan="6">{{ lesson.location }}</td>
+            </tr>
+
+            <tr>
+               <td colspan="2" class="bg-light"><b>Vifaa vya kujifunzia</b></td>
+               <td colspan="6">{{ lesson.materials }}</td>
+            </tr>
+
+            <tr>
+               <td colspan="2" class="bg-light"><b>Marejeo</b></td>
+               <td colspan="6">{{ lesson.references }}</td>
+            </tr>
+         </tbody>
+      </table>
+
+      <!-- TIMING AND DESCRIPTION -->
+      <table class="mt-4">
+         <tr>
+            <th rowspan="3" style="width:15%; text-align:center; background:#d9d9d9;">
+               Muda kwa kila hatua
+            </th>
+            <th colspan="2" style="text-align:center; background:#d9d9d9;">
+               Maelezo ya shughuli za ufundishaji na ujifunzaji
+            </th>
+            <th rowspan="3" style="width:25%; text-align:center; background:#d9d9d9;">
+               Umahiri wa jumla na masuala mtambuka yatakayozingatiwa + maelezo mafupi
+            </th>
+         </tr>
+
+         <tr>
+            <td colspan="2" class="italic" style="text-align:center;">
+               Uchunguzi shirikishi wa {{ lesson.lesson_title }} kwa ushiriki hai wa wanafunzi.
+            </td>
+         </tr>
+
+         <tr>
+            <td style="width:30%; text-align:center; background:#e6e6e6;">
+               Shughuli za mwalimu
+            </td>
+            <td style="width:30%; text-align:center; background:#e6e6e6;">
+               Shughuli za mwanafunzi
+            </td>
+         </tr>
+
+         <tr>
+            <td><b>Utangulizi (dakika 5)</b></td>
+            <td>{{ lesson.introduction_teacher|linebreaksbr }}</td>
+            <td>{{ lesson.introduction_learner|linebreaksbr }}</td>
+            <td>{{ lesson.introduction_generic|linebreaksbr }}</td>
+         </tr>
+
+         <tr>
+            <td><b>Maendeleo (dakika 25)</b></td>
+            <td>{{ lesson.development_teacher|linebreaksbr }}</td>
+            <td>{{ lesson.development_learner|linebreaksbr }}</td>
+            <td>{{ lesson.development_generic|linebreaksbr }}</td>
+         </tr>
+
+         <tr>
+            <td><b>Hitimisho (dakika 10)</b></td>
+            <td>{{ lesson.conclusion_teacher|linebreaksbr }}</td>
+            <td>{{ lesson.conclusion_learner|linebreaksbr }}</td>
+            <td>{{ lesson.conclusion_generic|linebreaksbr }}</td>
+         </tr>
+
+         <tr>
+            <td><b>Tathmini binafsi ya mwalimu (baada ya somo)</b></td>
+            <td colspan="3">{{ lesson.teacher_evaluation }}</td>
+         </tr>
+      </table>
+   </body>
+</html>

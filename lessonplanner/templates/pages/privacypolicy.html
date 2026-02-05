@@ -1,0 +1,107 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}Privacy Policy – Lesson Planner{% endblock %}
+
+{% block description %}
+<meta name="description" content="Read the privacy policy for Lesson Planner. Learn how we collect, use, and protect your personal data while using the dashboard, creating lessons, and managing lesson plans.">
+{% endblock %}
+
+{% block keywords %}
+<meta name="keywords" content="Privacy Policy, Data Protection, Lesson Planner, Teaching App, Education, Lesson Plans, Teachers, Privacy Policy for Lesson Planner">
+{% endblock %}
+
+{% block metaindex %}
+<meta name="robots" content="index, follow" />
+{% endblock %}
+
+{% block canonical %}
+<link rel="canonical" href="#" />
+{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    
+    <!-- Breadcrumb -->
+    <div class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'lessonplanner:dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item active">Privacy Policy</li>
+      </ol>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <h1 class="fw-bold text-primary mb-4">🔒 Privacy Policy</h1>
+
+        <p>
+          Welcome to <strong>Lesson Planner</strong> — a platform designed to assist educators in organizing, creating, and managing lesson plans with ease.
+          This Privacy Policy describes how we collect, use, and protect your personal data while using our services.
+        </p>
+
+        <p>
+          By accessing and using Lesson Planner, including its Dashboard, Create Lesson, and Lesson Plans features, you consent to the data practices described in this policy.
+        </p>
+
+        <h4 class="mt-4 text-success">📋 Information Collection and Use</h4>
+        <hr>
+        <p>We collect essential information to help improve your experience, such as:</p>
+        <ul>
+          <li>Account information (name, email)</li>
+          <li>Lesson data you create or edit within the system</li>
+          <li>Usage information to enhance platform performance</li>
+        </ul>
+
+        <h4 class="mt-4 text-success">🍪 Cookies and Session Data</h4>
+        <hr>
+        <p>
+          Lesson Planner may use cookies to manage your session and improve usability. 
+          You may disable cookies through your browser settings, but some features might not function properly without them.
+        </p>
+
+        <h4 class="mt-4 text-success">👧 Children's Privacy</h4>
+        <hr>
+        <p>
+          Lesson Planner is developed for educators and not for users under 18 years old.
+          We do not knowingly collect personal information from children.
+        </p>
+
+        <h4 class="mt-4 text-success">🔐 Data Security</h4>
+        <hr>
+        <p>
+          We implement industry-standard measures to protect your data against unauthorized access or disclosure. 
+          However, no online system is completely secure, and we cannot guarantee absolute data security.
+        </p>
+
+        <h4 class="mt-4 text-success">🔄 Policy Updates</h4>
+        <hr>
+        <p>
+          This Privacy Policy may be updated periodically to reflect improvements or legal requirements.
+          Changes will be posted here with an updated date.
+        </p>
+
+        <h4 class="mt-4 text-success">📞 Contact Us</h4>
+        <hr>
+        <ul class="list-unstyled">
+          <li><strong>Address:</strong> Kigali, Rwanda</li>
+          <li><strong>Email:</strong> lessonplannerinfo@gmail.com</li>
+        </ul>
+
+        <div class="mt-5 text-center">
+          <a href="{% url 'lessonplanner:dashboard' %}" class="btn btn-lg btn-outline-primary me-2">
+            <i class="bi bi-house-door me-1"></i> Dashboard
+          </a>
+          <a href="{% url 'lessonplanner:create_lesson_plan' %}" class="btn btn-lg btn-outline-success me-2">
+            <i class="bi bi-journal-plus me-1"></i> Create Lesson
+          </a>
+          <a href="{% url 'lessonplanner:lesson_list' %}" class="btn btn-lg btn-outline-secondary">
+            <i class="bi bi-collection me-1"></i> View Lesson Plans
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

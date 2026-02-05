@@ -1,0 +1,166 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Second Navigation Bar (Dashboard Sections) -->
+<style>
+/* SECOND NAV */
+.section-nav {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 10px 20px;
+    display: flex;
+    gap: 25px;
+    position: sticky;
+    top: 60px;
+    z-index: 1000;
+}
+
+.section-nav a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #555;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition: 0.25s;
+}
+
+.section-nav a:hover {
+    color: #0d6efd;
+    border-bottom: 2px solid #0d6efd;
+}
+
+.section-nav a.active {
+    color: #0d6efd;
+    border-bottom: 2px solid #0d6efd;
+}
+
+/* HERO SECTION */
+.hero-box {
+    background: linear-gradient(135deg, #0d6efd, #3b8cff);
+    border-radius: 18px;
+    padding: 40px 30px;
+    color: white;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.hero-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.hero-text {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+/* DASHBOARD CARDS */
+.stat-card {
+    border-radius: 16px;
+    padding: 25px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+}
+
+/* LESSON CARDS */
+.lesson-card {
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.lesson-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .hero-title { font-size: 1.5rem; }
+    .hero-text { font-size: 1rem; }
+}
+</style>
+
+<!-- SECTION NAVIGATION -->
+<div class="section-nav">
+    <a href="{% url 'lessonplanner:dashboard' %}" class="active">Overview</a>
+    <a href="{% url 'lessonplanner:lesson_list' %}">My Lessons</a>
+    <a href="{% url 'lessonplanner:create_lesson_plan' %}">Create Lesson</a>
+</div>
+
+<div class="container mt-4">
+
+    <!-- HERO SECTION -->
+    <div class="hero-box">
+        <h2 class="hero-title">Welcome Back, {{ user.username }} 👋</h2>
+        <p class="hero-text">Manage your lessons, plan ahead, and keep everything organized in one place.</p>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row mt-4 g-3">
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card text-center">
+                <h5 class="fw-bold text-primary">Total Lessons</h5>
+                <h1 class="fw-bold">{{ lessons.count }}</h1>
+                <i class="bi bi-journal-bookmark-fill" style="font-size: 2.2rem; color:#0d6efd;"></i>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card text-center">
+                <h5 class="fw-bold text-primary">Recent Activity</h5>
+                <h3>{{ lessons.count }} updates</h3>
+                <i class="bi bi-clock-history" style="font-size: 2.2rem; color:#0d6efd;"></i>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="stat-card text-center">
+                <h5 class="fw-bold text-primary">New Lesson</h5>
+                <a href="{% url 'lessonplanner:create_lesson_plan' %}" class="btn btn-primary mt-2">Start Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY LESSONS TITLE -->
+    <h4 class="fw-bold mt-4 mb-3 text-primary">My Recent Lessons</h4>
+
+    {% if lessons %}
+    <div class="row g-3">
+        {% for lesson in lessons %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card lesson-card">
+                <div class="card-body">
+                    <h5 class="fw-bold">{{ lesson.lesson_title }}</h5>
+                    <p class="mb-1"><strong>Subject:</strong> {{ lesson.subject }}</p>
+                    <p class="mb-1"><strong>Class:</strong> {{ lesson.class_level }}</p>
+                    <p class="mb-2"><strong>Date:</strong> {{ lesson.date }}</p>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-end gap-2">
+                    <a href="{% url 'lessonplanner:lesson_detail' pk=lesson.pk %}" class="btn btn-info btn-sm">View</a>
+                    <a href="{% url 'lessonplanner:lesson_download_pdf' pk=lesson.pk %}" class="btn btn-success btn-sm">PDF</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="alert alert-info mt-3">
+        No lessons created yet.
+        <a href="{% url 'lessonplanner:create_lesson_plan' %}" class="fw-bold">Create your first one!</a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

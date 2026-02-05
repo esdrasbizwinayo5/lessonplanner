@@ -1,0 +1,308 @@
+{% extends "pages/base.html" %}
+{% load form_tags %}
+{% load static %}
+
+{% block title %}Edit Lesson Plan{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    ?background-color: #f8f9fa;
+    font-family: 'Times New Roman', serif;
+}
+
+/* Top Navigation & Breadcrumb */
+#topnav {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#topnav .breadcrumb {
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Secondary Navigation */
+#secondary-nav {
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#secondary-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    background-color: #1089ff !important;
+    color: #212529;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+#secondary-nav a:hover {
+    background-color: #1089ff !important;
+}
+
+/* Form Card */
+#formContent {
+    max-width: 950px;
+    margin: auto;
+    margin-bottom: 50px;
+}
+
+.card-lesson {
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-lesson:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.section-title {
+    font-weight: 600;
+    color: #0264ed;
+}
+
+.form-control, .form-select {
+    border-radius: 0.5rem;
+    padding: 0.7rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .card-body { padding: 1rem !important; }
+    h3 { font-size: 1.2rem !important; }
+    .section-title { font-size: 1rem; }
+    .form-control, .form-select { font-size: 15px; padding: 0.75rem; }
+    .d-flex .btn { width: 100%; margin-bottom: 0.5rem; }
+}
+</style>
+
+<!-- Top Navigation & Breadcrumb -->
+<div id="topnav">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'lessonplanner:dashboard' %}" class="text-decoration-none text-primary">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'lessonplanner:lesson_list' %}" class="text-decoration-none text-primary">Lesson Plans</a></li>
+            <li class="breadcrumb-item active text-secondary" aria-current="page">Edit Lesson</li>
+        </ol>
+    </nav>
+</div>
+
+<!-- Secondary Navigation -->
+<div id="secondary-nav">
+    <a href="{% url 'lessonplanner:dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'lessonplanner:lesson_list' %}">📚 Lesson Plans</a>
+    <a href="{% url 'lessonplanner:create_lesson_plan' %}">📝 Create Lesson</a>
+</div>
+
+<!-- Main Form Content -->
+<div id="formContent">
+    <div class="card card-lesson shadow-lg border-0">
+        <div class="card-header bg-primary text-dark text-center py-3">
+            <h3 class="mb-0 fw-bold">✏️ Edit Lesson Plan</h3>
+        </div>
+
+        <div class="card-body p-4">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    <strong>Form Errors:</strong> {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <!-- Lesson Details -->
+                <h5 class="section-title mb-3 pb-2 border-bottom">Lesson Details</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label>School Name</label>
+                        {{ form.school_name|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label>Teacher Name</label>
+                        {{ form.teacher_name|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label>Subject</label>
+                        {{ form.subject|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label>Class Level</label>
+                        {{ form.class_level|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-4">
+                        <label>Term</label>
+                        {{ form.term|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-4">
+                        <label>Date</label>
+                        {{ form.date|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-4">
+                        <label>Duration (minutes)</label>
+                        {{ form.duration|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label>Class Size</label>
+                        {{ form.class_size|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label>Location</label>
+                        {{ form.location|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label>Special Needs</label>
+                        {{ form.special_needs|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label>Language</label>
+                        {{ form.language|add_class:"form-select" }}
+                    </div>
+                </div>
+
+                <!-- Lesson Overview -->
+                <hr>
+                <h5 class="section-title mb-3 pb-2 border-bottom">Lesson Overview</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label>Unit Number</label>
+                        {{ form.unit_number|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-8">
+                        <label>Unit Title</label>
+                        {{ form.unit_title|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Key Unit Competence</label>
+                        {{ form.key_unit_competence|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-4">
+                        <label>Lesson Number</label>
+                        {{ form.lesson_number|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-8">
+                        <label>Lesson Title</label>
+                        {{ form.lesson_title|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <!-- Instructional Components -->
+                <hr>
+                <h5 class="section-title mb-3 pb-2 border-bottom">Instructional Components</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-12">
+                        <label>Instructional Objectives</label>
+                        {{ form.objectives|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Learning Materials</label>
+                        {{ form.materials|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>References</label>
+                        {{ form.references|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <!-- Activities -->
+                <hr>
+                <h5 class="section-title mb-3 pb-2 border-bottom">Introduction</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-12">
+                        <label>Teaching Activities</label>
+                        {{ form.introduction_teacher|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Learning Activities</label>
+                        {{ form.introduction_learner|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Generic Competencies / Cross-cutting Issues</label>
+                        {{ form.introduction_generic|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <h5 class="section-title mb-3 pb-2 border-bottom">Development</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-12">
+                        <label>Teaching Activities</label>
+                        {{ form.development_teacher|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Learning Activities</label>
+                        {{ form.development_learner|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Generic Competencies / Cross-cutting Issues</label>
+                        {{ form.development_generic|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <h5 class="section-title mb-3 pb-2 border-bottom">Conclusion</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-12">
+                        <label>Teaching Activities</label>
+                        {{ form.conclusion_teacher|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Learning Activities</label>
+                        {{ form.conclusion_learner|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label>Generic Competencies / Cross-cutting Issues</label>
+                        {{ form.conclusion_generic|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <!-- Teacher Evaluation -->
+                <hr>
+                <h5 class="section-title mb-3 pb-2 border-bottom">Teacher Evaluation</h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-12">
+                        {{ form.teacher_evaluation|add_class:"form-control fw-semibold" }}
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <button type="submit" name="save" class="btn btn-success px-4 py-2">
+                        <i class="bi bi-save"></i> Update Lesson
+                    </button>
+                    <a href="{% url 'lessonplanner:lesson_detail' lesson.pk %}" class="btn btn-secondary px-4 py-2">
+                        <i class="bi bi-arrow-left"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-footer text-center bg-light border-0 py-3">
+            <small class="text-muted">
+                Update any part of your lesson plan, then click “Update Lesson” to save changes.
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}

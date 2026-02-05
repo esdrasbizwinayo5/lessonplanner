@@ -1,0 +1,261 @@
+{% load static %}
+
+{% block styles %}
+<style>
+    body {
+        font-family: "Inter", "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1500;
+        background: #ffffff;
+        padding: 14px 0;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.07);
+    }
+
+    /* Logo */
+    .navbar-brand span:first-child {
+        color: #0d6efd;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+    }
+    .navbar-brand span:last-child {
+        color: #00af91;
+        font-weight: 700;
+    }
+
+    /* Desktop Menu */
+    .navbar-nav .nav-link {
+        margin-left: 20px;
+        font-weight: 500;
+        color: #333;
+        transition: .25s;
+    }
+    .navbar-nav .nav-link:hover {
+        color: #0d6efd;
+    }
+
+    /* Highlight Active Page */
+    .active-link {
+        color: #0d6efd !important;
+        font-weight: 600;
+    }
+
+    /* Hamburger Button */
+    .menu-icon-container {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 2001;
+    }
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+        content: "";
+        width: 28px;
+        height: 3px;
+        background: #333;
+        display: block;
+        border-radius: 2px;
+        transition: 0.35s ease;
+    }
+    .menu-icon::before {
+        margin-top: -8px;
+    }
+    .menu-icon::after {
+        margin-top: 5px;
+    }
+
+    /* When menu is open, transform hamburger into X */
+    .menu-icon.open {
+        background: transparent;
+    }
+    .menu-icon.open::before {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .menu-icon.open::after {
+        transform: translateY(-5px) rotate(-45deg);
+    }
+
+    /* MOBILE MENU (Slide & Fade) */
+    .navbar-mobile {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 78%;
+        max-width: 320px;
+        height: 100vh;
+        background: #fff;
+        z-index: 2000;
+        padding: 28px 25px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 3px 0 12px rgba(0,0,0,.15);
+        transition: left .35s ease;
+        opacity: 0;
+    }
+    .navbar-mobile.open {
+        left: 0;
+        opacity: 1;
+    }
+
+    .navbar-mobile__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    /* Mobile Links */
+    .navbar-mobile__menu a {
+        display: block;
+        padding: 15px 0;
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: #333;
+        border-bottom: 1px solid #eee;
+        transition: .2s;
+    }
+    .navbar-mobile__menu a:hover {
+        color: #0d6efd;
+    }
+
+    /* User Box */
+    .user-box {
+        background: #f5f5f5;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+    .user-box strong {
+        color: #0d6efd;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 1199px) {
+        .menu-icon-container { display: block; }
+        .collapse.navbar-collapse { display: none !important; }
+    }
+
+    /* Disable background scrolling when menu is open */
+    body.no-scroll {
+        overflow: hidden !important;
+    }
+
+</style>
+{% endblock styles %}
+
+
+
+<div class="container">
+    <nav class="navbar navbar-expand-xl navbar-light">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="/">
+                <span>Lesson</span><span>Planner</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="collapse navbar-collapse d-none d-xl-block">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+    <a class="nav-link" href="{% url 'lessonplanner:user_guide' %}">
+        <i class="bi bi-question-circle me-1"></i> User Guide
+    </a>
+</li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/dashboard/' %}active-link{% endif %}"
+                           href="/dashboard/">Dashboard</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'create_lesson_plan' %}active-link{% endif %}"
+                           href="{% url 'lessonplanner:create_lesson_plan' %}">
+                           Create Lesson
+                        </a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'lessonplanner:logout' %}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'login' %}active-link{% endif %}" href="{% url 'lessonplanner:login' %}">Login</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button class="menu-icon-container" id="mobileMenuToggle">
+                <div class="menu-icon" id="hamburger"></div>
+            </button>
+
+            <!-- Mobile Menu -->
+            <div class="navbar-mobile" id="mobileMenu">
+
+                <div class="navbar-mobile__top">
+                    <a class="navbar-brand" href="/">
+                        <span>Lesson</span><span>Planner</span>
+                    </a>
+
+                    <button id="mobileMenuClose" style="border:none;background:none;font-size:20px;">
+                        ✕
+                    </button>
+                </div>
+
+                {% if user.is_authenticated %}
+                <div class="user-box">
+                    <strong>{{ user.username }}</strong><br>
+                    <span style="color:#666;">Logged in</span>
+                </div>
+                {% endif %}
+
+                <div class="navbar-mobile__menu">
+                    <a href="/dashboard/">Dashboard</a>
+                    <a href="/user_guide/"> User Guide</a>
+                    <a href="{% url 'lessonplanner:create_lesson_plan' %}">Create Lesson</a>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'lessonplanner:logout' %}">Logout</a>
+                    {% else %}
+                        <a href="{% url 'lessonplanner:login' %}">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </nav>
+</div>
+
+
+
+<script>
+    const mobileMenu = document.getElementById('mobileMenu');
+    const toggleBtn = document.getElementById('mobileMenuToggle');
+    const closeBtn = document.getElementById('mobileMenuClose');
+    const hamburger = document.getElementById('hamburger');
+
+    toggleBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('open');
+        hamburger.classList.add('open');
+        document.body.classList.add('no-scroll');
+    });
+
+    closeBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+    });
+</script>

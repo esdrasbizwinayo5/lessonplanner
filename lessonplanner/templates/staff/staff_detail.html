@@ -1,0 +1,246 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block title %}{{ staff.name }} – CV{% endblock %}
+
+{% block content %}
+
+<!-- ========================= PAGE STYLES ========================= -->
+<style>
+/* GENERAL */
+body {
+    background: #f1f5f9;
+    font-family: "Poppins", sans-serif;
+}
+
+/* HEADER SECTION */
+.cv-header {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    color: white;
+    padding: 50px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.cv-header img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 20px; /* Rounded square */
+    border: 5px solid white;
+    margin-bottom: 15px;
+}
+
+.cv-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.cv-header p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* SECTIONS */
+.cv-section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #0d6efd;
+}
+
+.section-title i {
+    font-size: 1.4rem;
+}
+
+/* LISTS */
+.cv-section ul li {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+/* PUBLICATIONS – clickable links */
+.publication-item a {
+    font-weight: 600;
+    color: #0d6efd;
+    text-decoration: none;
+}
+.publication-item a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cv-header img {
+        width: 130px;
+        height: 130px;
+    }
+}
+
+</style>
+
+<div class="table-responsive offset-md-1 col-md-10 ">
+
+<div class="container py-4">
+
+    <!-- ========================= HEADER ========================= -->
+    <div class="cv-header">
+        {% if staff.photo %}
+        <img src="{{ staff.photo.url }}" alt="{{ staff.name }}">
+        {% endif %}
+
+        <h2>{{ staff.title }}.&nbsp{{ staff.name }}</h2>
+        <p><strong>{{ staff.department }}</strong></p>
+    </div>
+
+    <!-- ========================= PERSONAL INFO ========================= -->
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-person-vcard"></i> PERSONAL INFORMATION</h4>
+        <ul class="list-unstyled">
+            {% if staff.email %}<li><strong>Email:</strong> {{ staff.email }}</li>{% endif %}
+            {% if staff.phone %}<li><strong>Phone:</strong> {{ staff.phone }}</li>{% endif %}
+            {% if staff.address %}<li><strong>Address:</strong> {{ staff.address }}</li>{% endif %}
+            {% if staff.birthday %}<li><strong>Birthday:</strong> {{ staff.birthday }}</li>{% endif %}
+            {% if staff.place_of_birth %}<li><strong>Place of Birth:</strong> {{ staff.place_of_birth }}</li>{% endif %}
+            {% if staff.nationality %}<li><strong>Nationality:</strong> {{ staff.nationality }}</li>{% endif %}
+            {% if staff.marital_status %}<li><strong>Marital Status:</strong> {{ staff.marital_status }}</li>{% endif %}
+        </ul>
+    </div>
+
+    <!-- ========================= EDUCATION ========================= -->
+    {% if staff.education_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-mortarboard"></i> EDUCATION</h4>
+        <ul>
+            {% for item in staff.education_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= SKILLS ========================= -->
+    {% if staff.skills_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-lightning-charge"></i> COMPUTER SKILLS</h4>
+        <ul>
+            {% for item in staff.skills_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= EXPERIENCE ========================= -->
+    {% if staff.experience_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-briefcase"></i> WORKING EXPERIENCE</h4>
+        <ul>
+            {% for item in staff.experience_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= CERTIFICATES ========================= -->
+    {% if staff.certificates_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-award"></i> CERTIFICATES/BADGES OBTAINED AND TRAINING DONE</h4>
+        <ul>
+            {% for item in staff.certificates_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= RESEARCH INTERESTS ========================= -->
+    {% if staff.research_interests_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-search-heart"></i> RESEARCH INTERESTS</h4>
+        <ul>
+            {% for item in staff.research_interests_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= PUBLICATIONS (with clickable links) ========================= -->
+    {% if staff.publications_rendered %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-journal-bookmark"></i>  RESEARCH PUBLICATIONS AND INTELLECTUAL PROPERTY RIGHTS</h4>
+        <ul>
+            {% for html_item in staff.publications_rendered %}
+                <li class="publication-item">{{ html_item|safe }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= LANGUAGES ========================= -->
+    {% if staff.languages_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-translate"></i> LANGUAGES</h4>
+        <ul>
+            {% for item in staff.languages_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= STRENGTHS ========================= -->
+    {% if staff.strengths_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-stars"></i> OTHER STRENGTHS</h4>
+        <ul>
+            {% for item in staff.strengths_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= HOBBIES ========================= -->
+    {% if staff.hobbies_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-joystick"></i>  LEISURE ACTIVITIES</h4>
+        <ul>
+            {% for item in staff.hobbies_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- ========================= REFERENCES ========================= -->
+    {% if staff.references_list %}
+    <div class="cv-section">
+        <h4 class="section-title"><i class="bi bi-people"></i> PROFESSIONAL REFERENCES</h4>
+        <ul>
+            {% for item in staff.references_list %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</div>
+</div>
+
+{% endblock %}
