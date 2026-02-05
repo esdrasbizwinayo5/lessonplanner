@@ -27,8 +27,11 @@ SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
-ALLOWED_HOSTS = ['lessonplanner.pythonanywhere.com']
+ALLOWED_HOSTS = [
+    'tlessonplanner.com',
+    'www.tlessonplanner.com',
+    '.railway.app',
+]
 
 
 # Application definition
