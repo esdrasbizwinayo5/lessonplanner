@@ -64,6 +64,7 @@ MIDDLEWARE = [
      # Add the account middleware:
     'allauth.account.middleware.AccountMiddleware',
     'lessonplanner.middleware.PageVisitMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
 ROOT_URLCONF = 'teachplan.urls'
